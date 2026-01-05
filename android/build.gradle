@@ -1,3 +1,17 @@
+buildscript {
+    ext.kotlin_version = '1.9.24'  // Augmentez cette version si nécessaire
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        // MODIFIEZ CETTE LIGNE - changez la version AGP
+        classpath 'com.android.tools.build:gradle:8.2.1'  // ou 8.3.0, 8.4.0
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
 allprojects {
     repositories {
         google()
@@ -5,12 +19,12 @@ allprojects {
     }
 }
 
-rootProject.buildDir = "../build"
+rootProject.buildDir = '../build'
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
 subprojects {
-    project.evaluationDependsOn(":app")
+    project.evaluationDependsOn(':app')
 }
 
 tasks.register("clean", Delete) {
